@@ -17,6 +17,17 @@ const STARTERS: Record<string, string[]> = {
   Advanced: ["How would I build a simple AI assistant for my team?", "How do I evaluate AI output quality at scale?", "Explain agents vs simple prompts"],
 };
 
+// Minimal, safe formatting: **bold** only (no HTML injection).
+function Formatted({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+        part.startsWith("**") && part.endsWith("**") ? <strong key={i}>{part.slice(2, -2)}</strong> : <span key={i}>{part}</span>,
+      )}
+    </>
+  );
+}
+
 export default function Chat({ firstName }: { firstName: string }) {
   const level = useSyncExternalStore(() => () => {}, readLevel, () => "Beginner");
   const [messages, setMessages] = useState<Msg[]>([]);
@@ -89,7 +100,7 @@ export default function Chat({ firstName }: { firstName: string }) {
                 m.role === "user" ? "bg-brand-blue text-white" : "bg-white"
               }`}
             >
-              {m.content || (busy && i === messages.length - 1 ? "…" : "")}
+              {m.content ? <Formatted text={m.content} /> : busy && i === messages.length - 1 ? "…" : ""}
             </div>
           </div>
         ))}
