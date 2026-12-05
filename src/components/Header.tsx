@@ -14,7 +14,9 @@ export default function Header() {
         </Link>
         {data?.user && (
           <div className="flex items-center gap-4 text-sm">
-            <span className="hidden opacity-90 sm:inline">{data.user.email}</span>
+            <Link href="/learn" className="font-semibold text-brand-yellow hover:underline">AI Tutor</Link>
+            <Link href="/game" className="font-semibold hover:underline">Game</Link>
+            <span className="hidden opacity-90 md:inline">{data.user.email}</span>
             <button
               onClick={() => signOut({ callbackUrl: "/" })}
               className="retro-btn bg-white px-3 py-1.5 text-xs text-ink"

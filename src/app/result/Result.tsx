@@ -31,9 +31,12 @@ export default function Result() {
       <p className="text-gray-600">Score: {total} / {MAX_SCORE}</p>
       <div className="blade" />
       <p className="max-w-lg text-lg">{s.blurb}</p>
-      <div className="flex gap-3">
+      <div className="flex flex-wrap justify-center gap-3">
         <Link href="/game" className="retro-btn bg-brand-purple text-white">
           Play the game
+        </Link>
+        <Link href="/learn" className="retro-btn bg-brand-blue text-white">
+          Chat with AI tutor
         </Link>
         <Link href="/quiz" className="retro-btn bg-white text-ink">
           Retake
