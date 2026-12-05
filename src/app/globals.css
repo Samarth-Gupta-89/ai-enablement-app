@@ -1,26 +1,98 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Brand palette: purple (primary), blue, red, yellow on white */
+@theme {
+  --color-brand-purple: #6d28d9;
+  --color-brand-purple-dark: #4c1d95;
+  --color-brand-blue: #2563eb;
+  --color-brand-red: #dc2626;
+  --color-brand-yellow: #facc15;
+  --color-ink: #1f1235;
+  --font-sans: Tahoma, Arial, Verdana, sans-serif;
+  --font-serif: "Times New Roman", Times, serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-ink);
+}
+
+body { font-family: var(--font-sans); }
+h1, h2, h3 { font-family: var(--font-serif); }
+
+/* ---------- Retro 90s anime / Taisho-pattern theme (original) ---------- */
+:root { --ink: #1f1235; }
+
+body {
+  background-color: #fbf8ff;
+  /* ichimatsu (checkerboard) paper texture */
+  background-image:
+    linear-gradient(45deg, rgba(109,40,217,.05) 25%, transparent 25%, transparent 75%, rgba(109,40,217,.05) 75%),
+    linear-gradient(45deg, rgba(109,40,217,.05) 25%, transparent 25%, transparent 75%, rgba(109,40,217,.05) 75%);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+}
+
+/* checkered band for header/footer */
+.checker-band {
+  height: 12px;
+  background-image:
+    linear-gradient(45deg, var(--ink) 25%, transparent 25%, transparent 75%, var(--ink) 75%),
+    linear-gradient(45deg, var(--ink) 25%, transparent 25%, transparent 75%, var(--ink) 75%);
+  background-color: #6d28d9;
+  background-size: 12px 12px;
+  background-position: 0 0, 6px 6px;
+}
+
+/* 90s cel-style panel: thick ink outline + hard offset shadow */
+.retro-card {
+  background: #fff;
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  border-radius: 6px;
+}
+
+.retro-btn {
+  display: inline-flex; align-items: center; gap: .6rem;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  border-radius: 6px;
+  padding: .75rem 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  transition: transform .08s, box-shadow .08s;
+}
+.retro-btn:hover { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 var(--ink); }
+.retro-btn:active { transform: translate(4px,4px); box-shadow: 0 0 0 var(--ink); }
+
+/* anime title: yellow fill with red + ink hard shadow */
+.anime-title {
+  color: #facc15;
+  -webkit-text-stroke: 2px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 #dc2626, 7px 7px 0 var(--ink);
+  letter-spacing: .01em;
+}
+
+/* blade divider: long steel edge with a guard */
+.blade {
+  position: relative; height: 6px; width: min(420px, 80%);
+  background: linear-gradient(90deg, #1f1235 0 18%, #facc15 18% 21%, #e5e7eb 21%, #fff 60%, #c7d2fe 100%);
+  clip-path: polygon(0 0, 96% 0, 100% 50%, 96% 100%, 0 100%);
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+/* hero sky: purple-to-blue sunset with CRT scanlines */
+.retro-sky {
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 2px, transparent 2px 4px),
+    linear-gradient(180deg, #4c1d95 0%, #6d28d9 45%, #2563eb 100%);
+}
+
+/* simple flame/wave edge */
+.flame-edge {
+  height: 28px;
+  background:
+    radial-gradient(circle at 10px -6px, transparent 14px, #dc2626 15px) 0 0 / 20px 28px repeat-x;
 }
