@@ -12,6 +12,8 @@ export default function Header() {
           <span className="text-brand-yellow">AI</span> Enablement
           <span className="ml-2 align-middle text-sm text-white/70">修行</span>
         </Link>
+        <div className="flex items-center gap-4 text-sm">
+          <Link href="/leaderboard" className="font-semibold hover:underline">Leaderboard</Link>
         {data?.user && (
           <div className="flex items-center gap-4 text-sm">
             <Link href="/learn" className="font-semibold text-brand-yellow hover:underline">AI Tutor</Link>
@@ -25,6 +27,7 @@ export default function Header() {
             </button>
           </div>
         )}
+        </div>
       </div>
       <div className="h-1 w-full bg-gradient-to-r from-brand-blue via-brand-yellow to-brand-red" />
     </header>
