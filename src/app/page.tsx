@@ -10,6 +10,7 @@ export default async function Home({
 }) {
   const session = await getServerSession(authOptions);
   const { error } = await searchParams;
+  const configured = Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
 
   return (
     <section className="retro-card overflow-hidden">
@@ -28,6 +29,11 @@ export default async function Home({
       <div className="flame-edge -mt-px" />
 
       <div className="flex flex-col items-center gap-5 px-6 pb-12 pt-6">
+        {!configured && (
+          <p className="rounded-md border-2 border-brand-yellow bg-brand-yellow/20 px-4 py-2 text-sm font-medium">
+            Google sign-in isn&apos;t configured yet (missing client ID or secret on the server).
+          </p>
+        )}
         {error && (
           <p className="rounded-md border-2 border-brand-red bg-brand-red/10 px-4 py-2 text-sm font-medium text-brand-red">
             {error === "AccessDenied"
