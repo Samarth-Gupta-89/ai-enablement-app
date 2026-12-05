@@ -19,6 +19,16 @@ export function getPool(): Pool | null {
            updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
          )`,
       )
+      .then(() =>
+        g._pool!.query(
+          `CREATE TABLE IF NOT EXISTS feedback (
+             email TEXT PRIMARY KEY,
+             answers JSONB NOT NULL,
+             comment TEXT,
+             created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+           )`,
+        ),
+      )
       .then(() => undefined);
   }
   return g._pool;

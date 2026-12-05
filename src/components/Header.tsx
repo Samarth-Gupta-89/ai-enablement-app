@@ -18,6 +18,7 @@ export default function Header() {
           <div className="flex items-center gap-4 text-sm">
             <Link href="/learn" className="font-semibold text-brand-yellow hover:underline">AI Tutor</Link>
             <Link href="/game" className="font-semibold hover:underline">Game</Link>
+            <Link href="/feedback" className="font-semibold text-brand-yellow hover:underline">Feedback</Link>
             <span className="hidden opacity-90 md:inline">{data.user.email}</span>
             <button
               onClick={() => signOut({ callbackUrl: "/" })}
